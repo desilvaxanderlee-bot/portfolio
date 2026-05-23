@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Xander Lee De Silva — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #ddeeff;
+  --surface: #c8dff5;
+  --border: #b0cce8;
+  --purple: #3667ab;
+  --blue-mid: #378ADD;
+  --blue-light: #b0cce8;
+  --blue-pale: #cce0f5;
+  --ink: #0a1628;
+  --muted: #3a5a7e;
+  --stone: #7a9abc;
+  --white: #eaf3fc;
+  --shadow: 0 1px 12px rgba(26,111,196,0.10);
+}
+
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--blue-light);border-radius:2px}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 5vw;
+  background:rgba(221,238,255,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:0.02em;}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{font-size:0.76rem;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{padding:0.45rem 1.1rem;background:var(--blue);color:#fff;border-radius:100px;font-size:0.73rem;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;transition:background 0.2s;}
+.nav-cta:hover{background:var(--ink)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--ink)}
+
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:7rem 5vw 4rem;gap:4rem;}
+.hero-eyebrow{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--blue);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem;}
+.hero-eyebrow::after{content:'';flex:1;max-width:36px;height:1px;background:var(--blue)}
+.hero-name{font-family:'Cormorant Garamond',serif;line-height:1.0;margin-bottom:1.5rem;}
+.hero-name .last{display:block;font-size:clamp(3rem,6vw,5.2rem);font-weight:600;color:var(--ink)}
+.hero-name .first{display:block;font-size:clamp(2.4rem,5vw,4.4rem);font-weight:300;font-style:italic;color:var(--blue)}
+.hero-bio{font-size:0.95rem;line-height:1.9;color:var(--muted);max-width:380px;margin-bottom:2.5rem;font-weight:300;}
+.hero-btns{display:flex;gap:0.8rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.7rem 1.6rem;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;transition:all 0.2s;font-weight:500;}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--blue)}
+.btn-soft{background:var(--blue-pale);color:var(--blue);border:1px solid var(--border)}
+.btn-soft:hover{background:var(--blue-light)}
+
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;}
+.hero-photo-frame{width:min(400px,80vw);aspect-ratio:3/4;background:var(--surface);border-radius:4px 100px 4px 4px;overflow:hidden;position:relative;border:1px solid var(--border);}
+.hero-photo-frame img{width:100%;height:100%;object-fit:cover}
+.hero-badge{position:absolute;bottom:-1rem;left:-1.5rem;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:0.8rem 1.2rem;box-shadow:var(--shadow);font-size:0.73rem;color:var(--muted);line-height:1.5;}
+.hero-badge strong{display:block;font-size:0.9rem;color:var(--ink);font-weight:500;font-family:'Cormorant Garamond',serif}
+.hero-deco{position:absolute;top:-1.5rem;right:-1.5rem;width:180px;height:180px;border-radius:50%;border:1px solid var(--border);z-index:-1;}
+
+.section{padding:5.5rem 5vw}
+.section-alt{background:var(--surface)}
+.sec-header{margin-bottom:3rem}
+.sec-eyebrow{font-size:0.66rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--blue);margin-bottom:0.4rem;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:600;color:var(--ink);}
+.sec-subtitle{font-size:0.9rem;color:var(--muted);max-width:440px;margin-top:0.6rem;font-weight:300;line-height:1.8;}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.about-story p{font-size:0.93rem;color:var(--muted);line-height:1.9;font-weight:300;margin-bottom:1rem}
+.about-story strong{color:var(--ink);font-weight:500}
+.about-story .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--ink);line-height:1.6;border-left:2px solid var(--blue);padding-left:1.2rem;margin:1.5rem 0;}
+.skills-list{display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem}
+.skill-label{display:flex;justify-content:space-between;align-items:baseline;font-size:0.8rem;color:var(--ink);margin-bottom:0.4rem;font-weight:400;}
+.skill-label span{font-size:0.7rem;color:var(--muted)}
+.skill-bar{height:1.5px;background:var(--border);border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;background:var(--blue);border-radius:2px;width:0;transition:width 1.2s cubic-bezier(0.4,0,0.2,1)}
+.fun-facts{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.fact-chip{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:0.85rem;}
+.fact-chip .emoji{font-size:1.1rem;margin-bottom:0.3rem}
+.fact-chip p{font-size:0.76rem;color:var(--muted);line-height:1.5}
+
+.filter-bar{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.filter-btn{padding:0.4rem 1rem;border-radius:100px;font-size:0.73rem;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all 0.18s;font-family:'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:0.06em;}
+.filter-btn:hover,.filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.portfolio-item{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform 0.25s,box-shadow 0.25s;}
+.portfolio-item:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(26,111,196,0.13)}
+.portfolio-item.hidden{display:none}
+.port-thumb{aspect-ratio:4/3;overflow:hidden;background:var(--surface);position:relative;}
+.port-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+.portfolio-item:hover .port-thumb img{transform:scale(1.04)}
+.port-thumb-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;}
+.port-cat-badge{position:absolute;top:0.75rem;left:0.75rem;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;background:rgba(234,243,252,0.9);color:var(--muted);padding:0.28rem 0.65rem;border-radius:100px;}
+.port-info{padding:1.2rem}
+.port-date{font-size:0.66rem;color:var(--stone);letter-spacing:0.08em;margin-bottom:0.4rem}
+.port-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:0.3rem}
+.port-desc{font-size:0.76rem;color:var(--muted);line-height:1.6;font-weight:300}
+
+.picture-card{margin-top:2rem;background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;}
+.picture-card .pic-img{background:var(--surface);min-height:280px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.picture-card .pic-img img{width:100%;height:100%;object-fit:cover}
+.picture-card .pic-body{padding:2rem}
+.picture-card .pic-tag{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--blue);margin-bottom:0.6rem}
+.picture-card .pic-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--ink);margin-bottom:0.8rem;line-height:1.2}
+.picture-card .pic-desc{font-size:0.85rem;color:var(--muted);line-height:1.8;font-weight:300}
+
+.testi-single{max-width:720px;background:var(--white);border:1px solid var(--border);border-radius:16px;padding:2.5rem;}
+.testi-single .testi-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--ink);line-height:1.75;margin-bottom:1.5rem;}
+.testi-single .testi-author{display:flex;align-items:center;gap:0.85rem}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;font-size:0.78rem;color:var(--blue);font-weight:500;flex-shrink:0;border:1px solid var(--border)}
+.testi-name{font-size:0.88rem;font-weight:500;color:var(--ink)}
+.testi-role{font-size:0.72rem;color:var(--muted)}
+
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-info p{font-size:0.9rem;color:var(--muted);line-height:1.85;font-weight:300;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:0.65rem}
+.contact-link{display:flex;align-items:center;gap:0.85rem;font-size:0.88rem;color:var(--ink);text-decoration:none;padding:0.8rem 1rem;background:var(--white);border:1px solid var(--border);border-radius:10px;transition:border-color 0.2s,background 0.2s;}
+.contact-link:hover{border-color:var(--blue);background:var(--blue-pale)}
+.contact-link-icon{width:30px;height:30px;border-radius:8px;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;font-size:0.88rem;flex-shrink:0;}
+.contact-link-label{font-size:0.63rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted)}
+.contact-link-val{font-size:0.83rem;color:var(--ink)}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.35rem}
+.form-group label{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted)}
+.form-group input,.form-group textarea,.form-group select{padding:0.75rem 1rem;border:1px solid var(--border);border-radius:8px;background:var(--white);font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--ink);outline:none;transition:border-color 0.2s;resize:none;}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--blue)}
+.form-group textarea{min-height:110px}
+.btn-submit{padding:0.8rem 1.8rem;background:var(--blue);color:#fff;border:none;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;align-self:flex-start;font-weight:500;}
+.btn-submit:hover{background:var(--ink)}
+.form-success{display:none;padding:0.9rem 1.1rem;background:var(--blue-pale);border:1px solid var(--border);border-radius:10px;font-size:0.85rem;color:var(--blue);}
+
+footer{background:var(--ink);padding:2.5rem 5vw 2rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;}
+.footer-brand .logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#fff;letter-spacing:0.02em;display:block;margin-bottom:0.35rem;}
+.footer-brand p{font-size:0.76rem;color:rgba(255,255,255,0.3);max-width:280px;line-height:1.7}
+.footer-right{text-align:right}
+.footer-social{display:flex;gap:0.65rem;justify-content:flex-end;margin-bottom:1rem}
+.social-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:rgba(255,255,255,0.4);text-decoration:none;transition:all 0.2s;}
+.social-btn:hover{border-color:var(--blue-mid);color:#fff;background:var(--blue)}
+.footer-copy{font-size:0.7rem;color:rgba(255,255,255,0.2)}
+
+.fade{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade.on{opacity:1;transform:none}
+.fade-delay-1{transition-delay:0.1s}
+.fade-delay-2{transition-delay:0.2s}
+.fade-delay-3{transition-delay:0.3s}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:6rem 5vw 3rem}
+  .hero-visual{display:none}
+  .about-grid,.contact-wrap{grid-template-columns:1fr;gap:3rem}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr;gap:1.5rem}
+  .footer-right{text-align:left}
+  .footer-social{justify-content:flex-start}
+  .picture-card{grid-template-columns:1fr}
+}
+@media(max-width:580px){
+  nav{padding:1rem 4vw}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .portfolio-grid{grid-template-columns:1fr}
+  .fun-facts{grid-template-columns:1fr}
+}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--bg);z-index:300;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--ink);text-decoration:none}
+.mobile-menu .close{position:absolute;top:1.5rem;right:5vw;background:none;border:none;font-size:1.5rem;color:var(--ink);cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close" onclick="closeMenu()">✕</button>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
+  <a href="#testimonials" onclick="closeMenu()">Recognition</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<nav>
+  <a href="#" class="nav-logo">XLD<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#testimonials">Recognition</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" onclick="openMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow fade">Computer Engineering Technology</p>
+    <h1 class="hero-name fade fade-delay-1">
+      <span class="last">De Silva,</span>
+      <span class="first">Xander Lee</span>
+    </h1>
+    <p class="hero-bio fade fade-delay-2">
+      Engineering the intersection of code and circuits — with a creative eye for painting and a passion for building things that matter.
+    </p>
+    <div class="hero-btns fade fade-delay-3">
+      <a href="#portfolio" class="btn btn-dark">View My Work</a>
+      <a href="#contact" class="btn btn-soft">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-deco"></div>
+    <div class="hero-photo-frame fade fade-delay-2">
+      <img src="my picture.png" alt="Xander Lee De Silva" />
+    </div>
+    <div class="hero-badge fade fade-delay-3">
+      <strong>Xander Lee C. De Silva</strong>
+      Salao, Rosario, Batangas 🇵🇭
+    </div>
+  </div>
+</div>
+
+<section class="section section-alt" id="about">
+  <div class="sec-header fade">
+    <p class="sec-eyebrow">About Me</p>
+    <h2 class="sec-title">A little about me.</h2>
+    <p class="sec-subtitle">Engineer in training, artist at heart, swimmer by habit.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-story fade">
+      <p>Hey — I'm <strong>Xander Lee C. De Silva</strong>, 19 years old, from <strong>Salao, Rosario, Batangas</strong>. I'm currently studying Computer Engineering Technology, where I get to live at the intersection of hardware, software, and creative problem-solving.</p>
+      <div class="quote">"Despite the distance and the gaps, we are a happy family."</div>
+      <p>I've been raised by my <strong>grandmother</strong> since I was just one month old — and she's still home for me today. My mother works abroad as an <strong>OFW</strong>, and my father is a dedicated <strong>tricycle driver</strong>. Hardworking, steady people who inspire me every single day.</p>
+      <p>I have one sibling — 13 years between us — but that's never stopped us from being close. When I'm not studying or building something, you'll find me at the pool, at a canvas, or deep in an online game.</p>
+      <p>My favorite dish to cook? <strong>Adobong baboy</strong>. Nothing beats it.</p>
+    </div>
+    <div class="about-sidebar fade fade-delay-1">
+      <div class="skills-list">
+        <p style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);margin-bottom:0.5rem">Skills &amp; Proficiency</p>
+        <div class="skill-row">
+          <div class="skill-label">Painting / Visual Art <span>Passionate</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label">Cooking <span>Skilled</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label">Swimming <span>Dedicated</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="78%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label">Problem Solving <span>Sharp</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="82%"></div></div>
+        </div>
+      </div>
+      <div class="fun-facts">
+        <div class="fact-chip fade"><div class="emoji">🏊</div><p>Swimmer who finds clarity in water</p></div>
+        <div class="fact-chip fade fade-delay-1"><div class="emoji">🎨</div><p>Painter with a love for detail</p></div>
+        <div class="fact-chip fade fade-delay-2"><div class="emoji">🎮</div><p>Online gamer — strategy &amp; teamwork</p></div>
+        <div class="fact-chip fade fade-delay-3"><div class="emoji">🍖</div><p>Adobong baboy is my signature</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="sec-header fade">
+    <p class="sec-eyebrow">Portfolio</p>
+    <h2 class="sec-title">My Work &amp; Projects</h2>
+    <p class="sec-subtitle">A collection of engineering projects.</p>
+  </div>
+  <div class="filter-bar fade">
+    <button class="filter-btn active" onclick="filterPortfolio('all',this)">All</button>
+    <button class="filter-btn" onclick="filterPortfolio('engineering',this)">Engineering</button>
+    <button class="filter-btn" onclick="filterPortfolio('electronics',this)">Electronics</button>
+  </div>
+  <div class="portfolio-grid" id="portfolioGrid">
+    <div class="portfolio-item fade" data-cat="engineering">
+      <div class="port-thumb">
+        <img src="pasta-bridge.png" alt="Pasta Bridge" />
+        <span class="port-cat-badge">Engineering</span>
+      </div>
+      <div class="port-info">
+        <p class="port-date">2024 · Structural Engineering</p>
+        <h3 class="port-title">Pasta Bridge</h3>
+        <p class="port-desc">A weight-supporting bridge built entirely from pasta — showcasing tension, compression, and material durability through hands-on structural engineering.</p>
+      </div>
+    </div>
+    <div class="portfolio-item fade fade-delay-1" data-cat="electronics">
+      <div class="port-thumb">
+        <img src="crosswire.png" alt="Crosswire" />
+        <span class="port-cat-badge">Electronics</span>
+      </div>
+      <div class="port-info">
+        <p class="port-date">2024 · Electronics</p>
+        <h3 class="port-title">Crosswire</h3>
+        <p class="port-desc">A cross-connection circuit project focused on neat wiring, proper assembly, and reliable electrical performance.</p>
+      </div>
+    </div>
+    <div class="portfolio-item fade fade-delay-2" data-cat="electronics">
+      <div class="port-thumb">
+        <img src="ac dc-converter.png" alt="AC/DC Converter" />
+        <span class="port-cat-badge">Electronics</span>
+      </div>
+      <div class="port-info">
+        <p class="port-date">2024 · Power Electronics</p>
+        <h3 class="port-title">AC/DC Converter</h3>
+        <p class="port-desc">A power conversion circuit that transforms AC into DC — demonstrating core electronics principles through functional circuit design and assembly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="testimonials">
+  <div class="sec-header fade">
+    <p class="sec-eyebrow">Recognition</p>
+    <h2 class="sec-title">Testimonials &amp; Milestones</h2>
+    <p class="sec-subtitle">Kind words and personal achievements along the way.</p>
+  </div>
+  <div class="testi-single fade">
+    <p class="testi-quote">"Xander brings both creative thinking and technical precision to everything he works on — a rare combination that showed clearly during the pitch."</p>
+    <div class="testi-author">
+      <div class="testi-avatar">TL</div>
+      <div>
+        <div class="testi-name">Program Pitch · TechLink</div>
+        <div class="testi-role">Technology Pitch Event</div>
+      </div>
+    </div>
+  </div>
+  <div class="picture-card fade fade-delay-1">
+    <div class="pic-img">
+      <img src="techlink-pitch.png" alt="Program Pitch at TechLink" />
+    </div>
+    <div class="pic-body">
+      <p class="pic-tag">TechLink · Program Pitch</p>
+      <h3 class="pic-title">Pitching at TechLink</h3>
+      <p class="pic-desc">Presented our program concept to a panel of evaluators during the TechLink pitch event. The experience pushed us to communicate complex technical ideas clearly and confidently — blending engineering knowledge with real-world problem framing. A milestone that sharpened both my technical and presentation skills.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="sec-header fade">
+    <p class="sec-eyebrow">Contact</p>
+    <h2 class="sec-title">Let's Connect.</h2>
+    <p class="sec-subtitle">Whether it's a project, a commission, or just a hello — my inbox is open.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info fade">
+      <p>Based in Salao, Rosario, Batangas, Philippines. Available for projects, collaborations, and conversations. Feel free to reach out through any of these channels.</p>
+      <div class="contact-links">
+        <a href="mailto:xanderlee@email.com" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">xanderlee@email.com</div>
+          </div>
+        </a>
+        <a href="#" class="contact-link">
+          <div class="contact-link-icon">📷</div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">Instagram</div>
+            <div class="contact-link-val">@xanderlee.desilva</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form-wrap fade fade-delay-1">
+      <form class="contact-form" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Juan" required/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Santos" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="juan@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select>
+            <option>General Inquiry</option>
+            <option>Project Collaboration</option>
+            <option>Commission Artwork</option>
+            <option>Just Saying Hi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me what's on your mind..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message →</button>
+        <div class="form-success" id="formSuccess">✓ Message sent! I'll get back to you soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <span class="logo">Xander Lee De Silva</span>
+    <p>Computer Engineering Technology Student · Artist · Swimmer · Cook · Batangas, Philippines 🇵🇭</p>
+  </div>
+  <div class="footer-right">
+    <div class="footer-social">
+      <a href="#" class="social-btn" aria-label="Instagram">ig</a>
+    </div>
+    <p class="footer-copy">© 2025 Xander Lee C. De Silva. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+function openMenu(){document.getElementById('mobileMenu').classList.add('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('on'), i*60);
+  });
+},{threshold:0.1});
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.about-sidebar').forEach(el=>barObs.observe(el));
+
+function filterPortfolio(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.portfolio-item').forEach(item=>{
+    if(cat==='all'||item.dataset.cat===cat){
+      item.classList.remove('hidden');
+    } else {
+      item.classList.add('hidden');
+    }
+  });
+}
+
+function submitForm(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-submit');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+  setTimeout(()=>{
+    document.getElementById('formSuccess').style.display='block';
+    e.target.reset();
+    btn.textContent = 'Send Message →';
+    btn.disabled = false;
+  },1200);
+}
+</script>
+</body>
+</html>
